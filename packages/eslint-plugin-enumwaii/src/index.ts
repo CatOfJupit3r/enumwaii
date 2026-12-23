@@ -20,6 +20,7 @@ import { noRawEnumComparisonRule } from "./rules/no-raw-enum-comparison";
 import { noRawEnumMemberRule } from "./rules/no-raw-enum-member";
 import { noUnionPropertyInRule } from "./rules/no-union-property-in";
 import { preferNativeSchemaAdaptersRule } from "./rules/prefer-native-schema-adapters";
+import { requireCompleteEnumTableRule } from "./rules/require-complete-enum-table";
 
 /**
  * Rule implementations published by `eslint-plugin-enumwaii`, keyed by the
@@ -53,6 +54,8 @@ export const rules = {
   "no-union-property-in": noUnionPropertyInRule,
   /** Type-aware rule preferring native schema adapters over reconstructed schemas. */
   "prefer-native-schema-adapters": preferNativeSchemaAdaptersRule,
+  /** Type-aware rule requiring object tables typed over an enum to cover every member. */
+  "require-complete-enum-table": requireCompleteEnumTableRule,
 } as const;
 
 /** Rule map for the syntax-only recommended eslintrc configuration. */
@@ -81,6 +84,8 @@ const typeCheckedRules = {
   "enumwaii/no-union-property-in": "error",
   /** Preserve enumwaii validation and output types at schema boundaries. */
   "enumwaii/prefer-native-schema-adapters": "error",
+  /** Name the members a table typed over an enum leaves without an entry. */
+  "enumwaii/require-complete-enum-table": "error",
 } as const;
 
 /**
@@ -207,4 +212,5 @@ export {
   noRawEnumMemberRule,
   noUnionPropertyInRule,
   preferNativeSchemaAdaptersRule,
+  requireCompleteEnumTableRule,
 };

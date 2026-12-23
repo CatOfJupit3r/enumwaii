@@ -81,6 +81,7 @@ Legacy presets are available as `recommended` and `recommended-type-checked`.
 | `no-raw-enum-member` | Yes | Use owned members and composition APIs in subsets and mappings. |
 | `no-union-property-in` | Yes | Prefer enumwaii discriminants to structural `in` narrowing. |
 | `prefer-native-schema-adapters` | Yes | Use enumwaii's Zod or Valibot adapter instead of rebuilding schemas from member views. |
+| `require-complete-enum-table` | Yes | Name the enum members a table typed over that enum leaves without an entry. |
 
 `enforce-enum-casing`, `no-object-em`, and `no-manual-enum` have options. For casing, set `valueCasing` to `"constant"` (the default), `"kebab"`, or `"snake"`; object keys always remain `CONSTANT_CASE`. Use a structured `ignore` entry when an external contract or compatibility requirement should exempt the same declaration from casing and object-input checks. `ignoredNamePatterns` and `ignoredFilePatterns` remain available for wildcard-based casing configuration. The other rules have no options, and none of the rules autofix provenance-sensitive code.
 
@@ -141,6 +142,8 @@ The rule checks `em(...)` and `new Enumwaii(...)`, including named import aliase
 Exceptions affect only this rule. Casing and usage-site magic-string rules remain active. If a required external literal spelling conflicts with casing, configure `enforce-enum-casing` separately for that specific declaration using its existing name override; keep internal keys `CONSTANT_CASE`. Importing a provider's enum directly also avoids duplicating its literal definitions. No autofix is offered because changing values can break a contract.
 
 The type-aware preset also enables `prefer-native-schema-adapters`. It reports `z.enum`, `z.nativeEnum`, `v.enum`, and `v.picklist` when their input comes from an enumwaii member view, including extracted aliases. Use `emToZodSchema(enumeration)` or `emToValibotSchema(enumeration)` when a concrete library schema is required, or pass the declaration itself to a Standard Schema consumer.
+
+The type-aware preset also enables `require-complete-enum-table`. It reports an object checked against `Record<Enum, T>` (through `satisfies`, `as const satisfies`, or an annotation, also via an alias, `Readonly`, or a mapped type) that has no entry for some enum members, and names them. `Partial` and optional tables, plain-string records, and tables whose keys cannot be known (an index-signature spread, a variable key) are not reported. Disable it per project with `"enumwaii/require-complete-enum-table": "off"`.
 
 ## Oxlint
 

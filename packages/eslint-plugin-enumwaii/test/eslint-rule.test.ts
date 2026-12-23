@@ -38,6 +38,17 @@ async function lintFixture(
   return result?.messages.map((message) => message.messageId ?? "") ?? [];
 }
 
+async function lintFixtureMessages(
+  ruleName: keyof typeof plugin.rules,
+  fixtureName: string,
+): Promise<string[]> {
+  const eslint = createTypeAwareEslint(ruleName);
+  const [result] = await eslint.lintFiles([
+    path.join(packageRoot, `test/fixtures/${fixtureName}.fixture.ts`),
+  ]);
+  return result?.messages.map((message) => message.message) ?? [];
+}
+
 describe("eslint-plugin-enumwaii", () => {
   it("reports its package identity to ESLint", () => {
     expect(plugin.meta?.name).toBe("eslint-plugin-enumwaii");
@@ -284,6 +295,35 @@ describe("eslint-plugin-enumwaii", () => {
     await expect(
       lintFixture("no-union-property-in", "union-property-in"),
     ).resolves.toEqual(["structuralUnionNarrowing"]);
+  }, 30_000);
+
+  it("names the members a table typed over an enum leaves out", async () => {
+    const missing = (members: string) =>
+      `This table must have an entry for every member of its enum. Missing: ${members}.`;
+    await expect(
+      lintFixtureMessages(
+        "require-complete-enum-table",
+        "incomplete-enum-table",
+      ),
+    ).resolves.toEqual([
+      missing("GUEST"),
+      missing("USER"),
+      missing("ADMIN, GUEST"),
+      missing("GUEST"),
+      missing("GUEST"),
+      missing("GUEST"),
+      missing("GUEST"),
+      missing("ADMIN, USER, GUEST"),
+      missing("GUEST"),
+      missing("USER"),
+      missing("ADMIN, GUEST"),
+    ]);
+  }, 30_000);
+
+  it("accepts complete, partial, unknowable and non-enum tables", async () => {
+    await expect(
+      lintFixture("require-complete-enum-table", "complete-enum-table"),
+    ).resolves.toEqual([]);
   }, 30_000);
 
   it("prefers native adapters over schemas rebuilt from enumwaii views", async () => {

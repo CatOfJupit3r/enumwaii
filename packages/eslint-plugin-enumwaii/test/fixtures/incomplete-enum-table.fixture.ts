@@ -60,3 +60,20 @@ export const pickedTable = {
 export const inlineMappedTable: { [KEY in Role]: string } = {
   [ROLE.USER]: "u",
 };
+
+export const plainKeyTable = {
+  ADMIN: "a",
+  USER: "u",
+} satisfies Record<Role, string>;
+
+export const bracketKeyTable = {
+  ["ADMIN"]: "a",
+  ["GUEST"]: "g",
+} satisfies Record<Role, string>;
+
+export const pickedRoleTable: Pick<
+  Record<Role, string>,
+  typeof ROLE.ADMIN | typeof ROLE.USER
+> = {
+  [ROLE.ADMIN]: "a",
+};

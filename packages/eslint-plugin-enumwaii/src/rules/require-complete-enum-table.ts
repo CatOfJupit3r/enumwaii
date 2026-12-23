@@ -107,7 +107,11 @@ function getRequiredMemberNames(
   declaredType: Type,
 ): string[] {
   const mapped = readMappedTypeInternals(checker, declaredType);
-  if (!mapped || isMappedTypeOptional(checker, declaredType)) {
+  if (
+    !mapped ||
+    mapped.declaration.nameType ||
+    isMappedTypeOptional(checker, declaredType)
+  ) {
     return [];
   }
   const keyTypes = mapped.constraintType.isUnion()

@@ -334,6 +334,9 @@ describe("eslint-plugin-enumwaii", () => {
       missing("GUEST"),
       missing("USER"),
       missing("ADMIN, GUEST"),
+      missing("GUEST"),
+      missing("USER"),
+      missing("USER"),
     ]);
   }, 30_000);
 

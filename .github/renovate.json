@@ -16,6 +16,7 @@
   "labels": ["dependencies"],
   "rangeStrategy": "bump",
   "vulnerabilityAlerts": {
+    "groupName": "security updates",
     "description": "Renovate owns security updates so the root pnpm workspace lockfile is regenerated with them; open them immediately while honoring the 24-hour npm release quarantine",
     "addLabels": ["security"],
     "schedule": ["at any time"],

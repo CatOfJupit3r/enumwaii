@@ -1,5 +1,17 @@
 # eslint-plugin-enumwaii
 
+## 1.3.0
+
+### Minor Changes
+
+- [#55](https://github.com/CatOfJupit3r/enumwaii/pull/55) [`f4c0079`](https://github.com/CatOfJupit3r/enumwaii/commit/f4c0079dde7eff01b1349df8da92b746c6872504) - Add `require-complete-enum-table`. It reports an object table checked against a type that promises an entry for every member of an enumwaii enum (`Record<Role, T>` through `satisfies`, `as const satisfies`, or a variable annotation, also via an alias, `Readonly`, or a mapped type) and names the missing members. TypeScript cannot see these gaps, because branded member keys turn `Record<Role, T>` into an index signature. `Partial` and optional tables, plain-string records, and tables whose keys cannot be known are not reported.
+
+  The rule is opt-in: no preset enables it. Turn it on with `"enumwaii/require-complete-enum-table": "error"` in a configuration with TypeScript parser services, since it needs type information.
+
+### Patch Changes
+
+- [#47](https://github.com/CatOfJupit3r/enumwaii/pull/47) [`ca4c532`](https://github.com/CatOfJupit3r/enumwaii/commit/ca4c5327b665ec530a9e030945372064cc634895) - `no-enumwaii-case-misuse` and `prefer-native-schema-adapters` run their syntactic checks before asking the TypeScript checker for a type. `no-enumwaii-case-misuse` no longer resolves the type of identifiers it never reports (imports, declarations, member objects and properties, parameters and type positions), resolves a member object's type only for member accesses it could report, and remembers its cases-brand decision per TypeScript type. `prefer-native-schema-adapters` resolves a call signature only when the method name is a Zod or Valibot schema factory. Findings are unchanged.
+
 ## 1.2.1
 
 ### Patch Changes

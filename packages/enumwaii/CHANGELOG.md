@@ -1,5 +1,11 @@
 # enumwaii
 
+## 2.1.0
+
+### Minor Changes
+
+- [#54](https://github.com/CatOfJupit3r/enumwaii/pull/54) [`c35c5b1`](https://github.com/CatOfJupit3r/enumwaii/commit/c35c5b1572986a3f6d3dca74a2743cce51c5fa2c) - Export `AnyEnumwaiiBrand`, a widened brand type that every `EnumwaiiBrand<...>` is assignable to. Use it as a generic constraint (`<T extends AnyEnumwaiiBrand>`) for helpers that accept a member of any enumwaii declaration; plain strings are still rejected.
+
 ## 2.0.0
 
 ### Major Changes

@@ -54,6 +54,37 @@ export interface EnumwaiiBrand<
 }
 
 /**
+ * The widest enumwaii brand: every {@link EnumwaiiBrand}, whatever its
+ * identity or raw literal, is assignable to it.
+ *
+ * {@link EnumwaiiBrand} is invariant in its identity, so no single
+ * `EnumwaiiBrand<...>` instantiation accepts the members of two unrelated
+ * declarations. Use this type as a generic constraint when a helper takes a
+ * member of any enumwaii declaration. Plain strings and unbranded values are
+ * rejected.
+ *
+ * @example
+ * ```ts
+ * function describeMember<TMember extends AnyEnumwaiiBrand>(member: TMember) {
+ *   return member;
+ * }
+ * ```
+ *
+ * @see https://github.com/CatOfJupit3r/enumwaii/blob/main/docs/branding-and-identity.md#the-required-brand
+ */
+export interface AnyEnumwaiiBrand {
+  /** Compile-time identity and raw-literal information; absent at runtime. */
+  readonly [ENUMWAII_BRAND]: {
+    /** The declaration identity of any branded member. */
+    readonly identity: string;
+    /** The raw string literal of any branded member. */
+    readonly raw: string;
+    /** Identity marker with its invariance relaxed so every brand fits. */
+    readonly invariant: (identity: never) => unknown;
+  };
+}
+
+/**
  * A raw member literal branded with the identity of its declaration.
  *
  * Use the values exposed by an enumwaii declaration's `.enum` object instead

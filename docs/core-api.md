@@ -142,4 +142,16 @@ const labels = {
 } as const satisfies Record<StateKey, string>;
 ```
 
+`AnyEnumwaiiBrand` is the widest brand: every member of every declaration is assignable to it, and plain strings are not. Use it to constrain a generic helper to "a member of any enumwaii declaration" without `any`:
+
+```ts
+import { type AnyEnumwaiiBrand } from "enumwaii";
+
+function tokenName<TMember extends AnyEnumwaiiBrand>(member: TMember) {
+  return member;
+}
+```
+
+A table written with computed member keys, such as `{ [Role.enum.ADMIN]: "a" } satisfies Record<Role, string>`, is not checked for missing members. TypeScript widens a computed key of a branded string to a string index signature, so `keyof` is `string | number` and no exported type can see which members are present. See [Derivation](./derivation.md) for the same limit.
+
 `InferEnumwaii<T>` and `InferEnumwaiiCase<T>` are also exported for generic or cross-module code where naming the declaration-local properties is less useful. See the [generated API reference](https://catofjupit3r.github.io/enumwaii/docs/api/enumwaii/) for every exported signature, class member, error property, and type parameter.

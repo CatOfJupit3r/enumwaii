@@ -8,7 +8,7 @@ blockExoticSubdeps: true
 strictDepBuilds: true
 
 allowBuilds:
-  "@swc/core@1.16.18": true
+  "@swc/core@1.16.32": true
   "esbuild@0.28.2": true
 
 overrides:

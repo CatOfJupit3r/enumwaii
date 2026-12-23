@@ -11,14 +11,14 @@
     "test:types": "tsc --noEmit"
   },
   "dependencies": {
-    "effect": "3.22.2",
+    "effect": "3.22.6",
     "enumwaii": "file:../../packages/enumwaii"
   },
   "devDependencies": {
-    "@types/node": "26.6.5",
-    "tsdown": "0.23.1",
-    "tsx": "4.23.15",
+    "@types/node": "26.6.12",
+    "tsdown": "0.23.11",
+    "tsx": "4.23.16",
     "typescript": "6.0.3",
-    "vitest": "5.0.4"
+    "vitest": "5.1.2"
   }
 }

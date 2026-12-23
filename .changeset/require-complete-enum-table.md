@@ -1,7 +1,0 @@
----
-"eslint-plugin-enumwaii": minor
----
-
-Add `require-complete-enum-table`. It reports an object table checked against a type that promises an entry for every member of an enumwaii enum (`Record<Role, T>` through `satisfies`, `as const satisfies`, or a variable annotation, also via an alias, `Readonly`, or a mapped type) and names the missing members. TypeScript cannot see these gaps, because branded member keys turn `Record<Role, T>` into an index signature. `Partial` and optional tables, plain-string records, and tables whose keys cannot be known are not reported.
-
-The rule is opt-in: no preset enables it. Turn it on with `"enumwaii/require-complete-enum-table": "error"` in a configuration with TypeScript parser services, since it needs type information.

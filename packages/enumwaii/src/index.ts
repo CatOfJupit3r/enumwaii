@@ -15,6 +15,7 @@ export { Enumwaii } from "./enumwaii";
 export { EnumwaiiError } from "./errors/enumwaii-error";
 export { EnumwaiiParseError } from "./errors/enumwaii-parse-error";
 export type {
+  AnyEnumwaiiBrand,
   EnumwaiiBrand,
   EnumwaiiCases,
   EnumwaiiDeriveBuilder,

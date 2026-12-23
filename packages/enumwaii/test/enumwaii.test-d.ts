@@ -2,6 +2,7 @@ import { expectTypeOf } from "vitest";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import {
+  type AnyEnumwaiiBrand,
   em,
   Enumwaii,
   type EnumwaiiIdentity,
@@ -245,3 +246,25 @@ void rawRole;
 // @ts-expect-error members from declarations with different sets are distinct
 const wrongRole: Role = OTHER.ADMIN;
 void wrongRole;
+
+const unrelatedKinds = em(["ALPHA", "BETA"]);
+
+function acceptAnyMember<TMember extends AnyEnumwaiiBrand>(member: TMember) {
+  return member;
+}
+
+acceptAnyMember(ROLE.ADMIN);
+acceptAnyMember(unrelatedKinds.enum.ALPHA);
+expectTypeOf(acceptAnyMember(ROLE.ADMIN)).toEqualTypeOf<typeof ROLE.ADMIN>();
+expectTypeOf<EnumwaiiValue<"X" | "Y">>().toExtend<AnyEnumwaiiBrand>();
+
+// @ts-expect-error plain strings are not enumwaii members
+acceptAnyMember("ADMIN");
+// @ts-expect-error raw enum views are not enumwaii members
+acceptAnyMember(RAW_ROLE.ADMIN);
+// @ts-expect-error numbers are not enumwaii members
+acceptAnyMember(1);
+
+const partialRoleTable = { [ROLE.ADMIN]: "administrator" };
+partialRoleTable satisfies Record<Role, string>;
+expectTypeOf<keyof typeof partialRoleTable>().toEqualTypeOf<string | number>();

@@ -77,6 +77,7 @@ For eslintrc configuration, use the `recommended` and `recommended-type-checked`
 | `no-raw-enum-member` | Type-aware | Yes | Use owned members and composition APIs for subsets and targeted mappings. |
 | `no-union-property-in` | Type-aware | Yes | Prefer an enumwaii case discriminant to structural `in` narrowing. |
 | `prefer-native-schema-adapters` | Type-aware | Yes | Prefer enumwaii's Zod or Valibot adapter over schemas rebuilt from member views. |
+| `require-complete-enum-table` | Opt-in | Yes | Name the enum members a table typed over that enum leaves without an entry. |
 
 `enforce-enum-casing`, `no-object-em`, and `no-manual-enum` have options; the other rules have no options. The rules do not autofix, so provenance-sensitive changes remain explicit and reviewable. Each flagged example renders the rule and report ID beside the affected source.
 
@@ -545,6 +546,55 @@ const roleSchema = emToZodSchema(roles);
 
 declare function acceptsStandardSchema(schema: typeof roles): void;
 acceptsStandardSchema(roles);
+```
+
+### `require-complete-enum-table`
+
+Reports an object literal that is checked against a type promising one entry per member of an enumwaii enum, and names the members it leaves out. The object is checked through `satisfies`, `as const satisfies`, or a variable annotation, against `Record`, `Readonly`, `Required`, `Pick`, an alias of these, or a mapped type over the enum.
+
+TypeScript cannot do this itself. Enum members are branded strings, so `Record<Role, string>` has no known keys and a table with computed member keys compiles whatever it contains. The rule reads the keys from the literal instead: `[ROLE.ADMIN]` counts as `ADMIN`, a plain `ADMIN` key counts too, and the keys of a spread count when they can be known (an object literal, or an object type with named properties).
+
+It does not report `Partial` or optional mapped tables, tables over plain strings or non-enumwaii unions, or a table whose keys cannot be known: a spread of a value with an index signature or of a `Record` over an enum, and a computed key that is a variable of the enum type. A table of a `pick`ed or `omit`ted enum is measured against that enum's own members. The rule has no autofix because it cannot invent the values.
+
+No preset enables it. It needs type information, so enable it in a configuration with TypeScript parser services: `"enumwaii/require-complete-enum-table": "error"`.
+
+Reports: `missingEnumMembers`.
+
+#### Flagged
+
+```ts
+// @noErrors
+import { em } from "enumwaii";
+
+const roles = em(["ADMIN", "USER", "GUEST"]);
+const ROLE = roles.enum;
+type Role = (typeof ROLE)[keyof typeof ROLE];
+
+const labels = {
+  [ROLE.ADMIN]: "Administrator",
+  [ROLE.USER]: "Member",
+} satisfies Record<Role, string>;
+// @error: enumwaii/require-complete-enum-table (missingEnumMembers) — GUEST has no entry.
+```
+
+#### Accepted
+
+```ts
+import { em } from "enumwaii";
+
+const roles = em(["ADMIN", "USER", "GUEST"]);
+const ROLE = roles.enum;
+type Role = (typeof ROLE)[keyof typeof ROLE];
+
+const labels = {
+  [ROLE.ADMIN]: "Administrator",
+  [ROLE.USER]: "Member",
+  [ROLE.GUEST]: "Guest",
+} satisfies Record<Role, string>;
+
+const optionalLabels = {
+  [ROLE.ADMIN]: "Administrator",
+} satisfies Partial<Record<Role, string>>;
 ```
 
 ## Oxlint

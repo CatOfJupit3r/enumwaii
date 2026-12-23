@@ -2,7 +2,7 @@ name: enumwaii-nestjs-mongoose
 
 services:
   mongo:
-    image: mongo:8.0
+    image: mongo:8.3
     restart: unless-stopped
     ports:
       - "27017:27017"

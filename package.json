@@ -7,7 +7,7 @@
     "type": "git",
     "url": "git+https://github.com/CatOfJupit3r/enumwaii.git"
   },
-  "packageManager": "pnpm@12.11.2",
+  "packageManager": "pnpm@12.30.1",
   "engines": {
     "node": ">=22.18.0",
     "pnpm": ">=12.0.0"
@@ -55,18 +55,18 @@
     "changeset:publish": "changeset publish"
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "0.18.5",
+    "@arethetypeswrong/cli": "0.18.6",
     "@changesets/changelog-github": "1.0.1",
-    "@changesets/cli": "3.0.3",
-    "@types/node": "26.6.5",
+    "@changesets/cli": "3.2.0",
+    "@types/node": "26.6.12",
     "husky": "9.1.7",
-    "oxlint": "1.88.0",
-    "oxlint-tsgolint": "7.0.2004",
+    "oxlint": "1.99.0",
+    "oxlint-tsgolint": "7.1.2000",
     "premove": "4.0.0",
-    "prettier": "3.9.10",
+    "prettier": "3.10.3",
     "publint": "0.3.25",
-    "tsdown": "0.23.1",
+    "tsdown": "0.23.11",
     "typescript": "6.0.3",
-    "vitest": "5.0.4"
+    "vitest": "5.1.2"
   }
 }

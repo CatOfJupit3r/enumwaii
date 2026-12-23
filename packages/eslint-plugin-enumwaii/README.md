@@ -143,7 +143,7 @@ Exceptions affect only this rule. Casing and usage-site magic-string rules remai
 
 The type-aware preset also enables `prefer-native-schema-adapters`. It reports `z.enum`, `z.nativeEnum`, `v.enum`, and `v.picklist` when their input comes from an enumwaii member view, including extracted aliases. Use `emToZodSchema(enumeration)` or `emToValibotSchema(enumeration)` when a concrete library schema is required, or pass the declaration itself to a Standard Schema consumer.
 
-The type-aware preset also enables `require-complete-enum-table`. It reports an object checked against `Record<Enum, T>` (through `satisfies`, `as const satisfies`, or an annotation, also via an alias, `Readonly`, or a mapped type) that has no entry for some enum members, and names them. `Partial` and optional tables, plain-string records, and tables whose keys cannot be known (an index-signature spread, a variable key) are not reported. Disable it per project with `"enumwaii/require-complete-enum-table": "off"`.
+No preset enables `require-complete-enum-table`; turn it on with `"enumwaii/require-complete-enum-table": "error"` in a configuration with TypeScript parser services (it needs type information). It reports an object checked against `Record<Enum, T>` (through `satisfies`, `as const satisfies`, or an annotation, also via an alias, `Readonly`, or a mapped type) that has no entry for some enum members, and names them. `Partial` and optional tables, plain-string records, and tables whose keys cannot be known (an index-signature spread, a variable key) are not reported.
 
 ## Oxlint
 

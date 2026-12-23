@@ -77,7 +77,7 @@ For eslintrc configuration, use the `recommended` and `recommended-type-checked`
 | `no-raw-enum-member` | Type-aware | Yes | Use owned members and composition APIs for subsets and targeted mappings. |
 | `no-union-property-in` | Type-aware | Yes | Prefer an enumwaii case discriminant to structural `in` narrowing. |
 | `prefer-native-schema-adapters` | Type-aware | Yes | Prefer enumwaii's Zod or Valibot adapter over schemas rebuilt from member views. |
-| `require-complete-enum-table` | Type-aware | Yes | Name the enum members a table typed over that enum leaves without an entry. |
+| `require-complete-enum-table` | Opt-in | Yes | Name the enum members a table typed over that enum leaves without an entry. |
 
 `enforce-enum-casing`, `no-object-em`, and `no-manual-enum` have options; the other rules have no options. The rules do not autofix, so provenance-sensitive changes remain explicit and reviewable. Each flagged example renders the rule and report ID beside the affected source.
 
@@ -556,7 +556,7 @@ TypeScript cannot do this itself. Enum members are branded strings, so `Record<R
 
 It does not report `Partial` or optional mapped tables, tables over plain strings or non-enumwaii unions, or a table whose keys cannot be known: a spread of a value with an index signature or of a `Record` over an enum, and a computed key that is a variable of the enum type. A table of a `pick`ed or `omit`ted enum is measured against that enum's own members. The rule has no autofix because it cannot invent the values.
 
-It joins `recommended-type-checked` as an error. Turn it off for one project with `"enumwaii/require-complete-enum-table": "off"`.
+No preset enables it. It needs type information, so enable it in a configuration with TypeScript parser services: `"enumwaii/require-complete-enum-table": "error"`.
 
 Reports: `missingEnumMembers`.
 

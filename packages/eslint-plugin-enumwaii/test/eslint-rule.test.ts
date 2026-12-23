@@ -55,6 +55,23 @@ describe("eslint-plugin-enumwaii", () => {
     expect(plugin.meta?.version).toMatch(/^\d+\.\d+\.\d+$/);
   });
 
+  it("leaves require-complete-enum-table out of every preset", () => {
+    const presetRuleNames = [
+      ...Object.keys(plugin.configs.recommended.rules ?? {}),
+      ...Object.keys(plugin.configs["recommended-type-checked"].rules ?? {}),
+      ...plugin.configs["flat/recommended"].flatMap((config) =>
+        Object.keys(config.rules ?? {}),
+      ),
+      ...plugin.configs["flat/recommended-type-checked"].flatMap((config) =>
+        Object.keys(config.rules ?? {}),
+      ),
+    ];
+    expect(presetRuleNames).not.toContain(
+      "enumwaii/require-complete-enum-table",
+    );
+    expect(presetRuleNames.length).toBeGreaterThan(0);
+  });
+
   it("exports self-referential flat configs", () => {
     expect(plugin.configs["flat/recommended"][0]?.plugins?.enumwaii).toBe(
       plugin,

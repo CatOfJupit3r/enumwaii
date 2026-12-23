@@ -84,8 +84,6 @@ const typeCheckedRules = {
   "enumwaii/no-union-property-in": "error",
   /** Preserve enumwaii validation and output types at schema boundaries. */
   "enumwaii/prefer-native-schema-adapters": "error",
-  /** Name the members a table typed over an enum leaves without an entry. */
-  "enumwaii/require-complete-enum-table": "error",
 } as const;
 
 /**
